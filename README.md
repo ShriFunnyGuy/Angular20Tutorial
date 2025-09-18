@@ -1,59 +1,141 @@
 # Angular20Tutorial
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.0.
+Angular 20 standalone application demonstrating:
+- Template-driven and Reactive Forms
+- Simple client-side routing
+- HTTP CRUD against a Students API
+- Bootstrap styling
 
-## Development server
+Key files:
+- App component: [src/app/app.ts](src/app/app.ts), template: [src/app/app.html](src/app/app.html), routes: [src/app/app.routes.ts](src/app/app.routes.ts), config: [src/app/app.config.ts](src/app/app.config.ts)
+- Template-driven form: [src/app/components/student/student.ts](src/app/components/student/student.ts), template: [src/app/components/student/student.html](src/app/components/student/student.html)
+- Reactive form: [src/app/components/reactive-student/reactive-student.ts](src/app/components/reactive-student/reactive-student.ts), template: [src/app/components/reactive-student/reactive-student.html](src/app/components/reactive-student/reactive-student.html)
+- Global styles: [src/styles.css](src/styles.css)
+- Angular build config: [angular.json](angular.json)
+- NPM scripts: [package.json](package.json)
 
-To start a local development server, run:
+## Prerequisites
 
-```bash
-ng serve
-```
+- Node.js 18+ (LTS recommended)
+- NPM 9+
+- Angular CLI 20.x (`npm i -g @angular/cli`)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Install
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Run (dev server)
 
 ```bash
-ng test
+npm start
+# then open http://localhost:4200/
 ```
 
-## Running end-to-end tests
+VS Code debug configs are included:
+- Launch: `.vscode/launch.json`
+- Tasks: `.vscode/tasks.json`
 
-For end-to-end (e2e) testing, run:
+## Build
 
 ```bash
-ng e2e
+npm run build
+# output in dist/angular20-tutorial/browser
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Test
 
-## Additional Resources
+```bash
+npm test
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Routing
+
+Routes are defined in [src/app/app.routes.ts](src/app/app.routes.ts):
+
+- `/Students` → template-driven form ([Student](src/app/components/student/student.ts))
+- `/Reactive-Student-Form` → reactive form ([ReactiveStudent](src/app/components/reactive-student/reactive-student.ts))
+
+The top navbar in [src/app/app.html](src/app/app.html) uses `routerLink` for navigation.
+
+## Backend API
+
+Both pages call a Students API at:
+- GET `http://localhost:5001/api/Students`
+- POST `http://localhost:5001/api/Students`
+- PUT `http://localhost:5001/api/Students/{id}`
+- DELETE `http://localhost:5001/api/Students/{id}`
+
+Expected payload (for POST/PUT):
+```json
+{
+  "id": "string",
+  "name": "string",
+  "isGraduated": true,
+  "course": ["string"],
+  "gender": "string",
+  "age": 0
+}
+```
+
+## Forms
+
+- Template-driven ([src/app/components/student/student.ts](src/app/components/student/student.ts) + [student.html](src/app/components/student/student.html)):
+  - Uses `[(ngModel)]` for basic fields.
+  - Course is edited as comma-separated text and converted to `string[]` via `onCourseInputChange()`.
+  - Save/Update toggles by checking `studentObj.id`.
+
+- Reactive ([src/app/components/reactive-student/reactive-student.ts](src/app/components/reactive-student/reactive-student.ts) + [reactive-student.html](src/app/components/reactive-student/reactive-student.html)):
+  - Strongly typed `FormGroup`.
+  - UI control `courseText: FormControl<string>` collects comma-separated values; converted to `string[]` before calling the API and joined when editing.
+  - Submit with `(ngSubmit)`.
+
+## Styling
+
+Bootstrap is added via [angular.json](angular.json). Global tweaks live in [src/styles.css](src/styles.css).
+
+## Project configuration
+
+- Strict TypeScript and Angular template checks enabled: [tsconfig.json](tsconfig.json)
+- Standalone components (no NgModules). Providers in [src/app/app.config.ts](src/app/app.config.ts).
+- Entry point: [src/main.ts](src/main.ts)
+- Index document: [src/index.html](src/index.html)
+
+## Troubleshooting
+
+- If components don’t render or you see “not a known element,” ensure component decorators use `styleUrls` (plural, array). For example in [src/app/app.ts](src/app/app.ts):
+```ts
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, RouterLink],
+  templateUrl: './app.html',
+  styleUrls: ['./app.css']
+})
+export class App {}
+```
+
+- If navigation doesn’t change the URL, use `routerLink="RoutePath"` or `[routerLink]="'RoutePath'"` on `<a>` elements (as in [src/app/app.html](src/app/app.html)).
+
+- If the hand cursor doesn’t show on menu links, keep `routerLink` only and set a CSS rule (already present):
+```css
+/* src/styles.css */
+.nav-link { cursor: pointer; }
+```
+
+- If API calls fail:
+  - Start your backend at `http://localhost:5001/`
+  - Check CORS settings on the API
+  - Verify payload shape (course must be an array of strings)
+
+## Scripts
+
+Defined in [package.json](package.json):
+- `start` → `ng serve`
+- `build` → `ng build`
+- `test` → `ng test`
+- `watch` → dev build watch
+
+## License
+
+Private sample for learning purposes.

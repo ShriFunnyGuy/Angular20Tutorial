@@ -1,0 +1,91 @@
+<div class="col-8">
+  <h2>Student Details</h2>
+  <p>Here you can find the details of the students enrolled in the course.</p>
+</div>
+<div class="row">
+  <div class="col-7">
+    <div class="card">
+      <div class="card-header bg-sucess">Student List</div>
+      <div class="card-body">
+        <table class="table table-bordered">
+          <thead>   
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Is Graduated</th>
+              <th>Gender</th>
+              <th>Course</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (student of studentList; track $index) {
+            <tr>
+              <td>{{ student.id }}</td>
+              <td>{{ student.name }}</td>
+              <td>{{ student.isGraduated }}</td>
+              <td>{{ student.gender }}</td>
+              <td>{{ student.course }}</td>
+              <td>
+                <button (click)="onEditStudent(student)" class="btn btn-primary btn-sm">Edit</button>
+                <button (click)="onDeleteStudent(student.id)" class="btn btn-danger btn-sm">Delete</button>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-5">
+    <div class="card">
+      <div class="card-header bg-sucess">Add Student</div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-6">
+            <label for="name">Name</label>
+            <input type="text" [(ngModel)]="studentObj.name" class="form-control" />
+          </div>
+          <div class="col-6">
+            <label for="id">isGraduated</label>
+            <select [(ngModel)]="studentObj.isGraduated" class="form-control">
+              <option [ngValue]="true">Yes</option>
+              <option [ngValue]="false">No</option>
+            </select>
+          </div>
+
+          <div class="col-6">
+            <label for="id">Course</label>
+            <input
+              type="text"
+              [ngModel]="studentObj.course.join(', ')"
+              (ngModelChange)="onCourseInputChange($event)"
+              class="form-control"
+              placeholder="e.g. Angular, React, Vue"
+            />
+          </div>
+          <div class="col-6">
+            <label for="id">Gender</label>
+            <select [(ngModel)]="studentObj.gender" class="form-control">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label for="id">Age</label>
+            <input type="number" [(ngModel)]="studentObj.age" class="form-control" />
+          </div>
+        </div>
+        <div class="row pt-3">
+          <div class="col-6 text-center">
+            <button (click)="resetForm()" class="btn btn-secondary">Reset</button>
+          </div>
+          <div class="col-6 text-center">
+            
+            <button (click)="onSavestudent()" class="btn btn-primary">{{ studentObj.id ? 'Update' : 'Save' }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
